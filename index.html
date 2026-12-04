@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghigo Ammirati · Avvocato d'impresa</title>
+<meta name="description" content="Avvocato d'impresa. Una consulenza sulla tua decisione: dove può rompersi e cosa sistemare, prima che diventi un problema. Sto al fianco di imprenditori risoluti per trasformare le loro opportunità in operazioni di business destinate a durare nel tempo.">
+<meta name="theme-color" content="#181111">
+<link rel="preload" href="/fonts/bsd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181111;
+    --ink-2:#221919;
+    --cream:#F6F1EA;
+    --paper:#FBF8F3;
+    --bordeaux:#7A1B2C;
+    --bordeaux-dark:#5A1220;
+    --accent:#FF5A36;
+    --accent-press:#E94B28;
+
+    /* ruoli del testo su fondo chiaro */
+    --t1:#181111;
+    --t2:rgba(24,17,17,0.72);
+    --t3:rgba(24,17,17,0.50);
+    --line:rgba(24,17,17,0.10);
+
+    /* ruoli del testo su fondo scuro */
+    --d1:#F6F1EA;
+    --d2:rgba(246,241,234,0.72);
+    --d3:rgba(246,241,234,0.48);
+    --dline:rgba(246,241,234,0.12);
+
+    --ease:cubic-bezier(0.22, 1, 0.36, 1);
+    --wrap:1160px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    background:var(--cream);
+    color:var(--t1);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{display:block; max-width:100%;}
+  a{color:inherit;}
+
+  h1,h2,h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    line-height:0.95;
+    letter-spacing:-0.005em;
+  }
+
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 32px;}
+  section{padding:128px 0;}
+
+  /* etichetta di sezione: il richiamo dell'atto */
+  .par{
+    display:block;
+    font-size:14px; font-weight:500; color:var(--t3);
+    margin-bottom:24px;
+  }
+  .par b{font-weight:500; color:var(--bordeaux); font-variant-numeric:tabular-nums;}
+  .dark .par{color:var(--d3);}
+  .dark .par b, .offerta .par b{color:var(--d2);}
+
+  h2{font-size:clamp(40px, 5.4vw, 72px); text-wrap:balance;}
+  .lead{font-size:19px; color:var(--t2); max-width:600px; margin-top:24px;}
+  .dark .lead{color:var(--d2);}
+
+  /* ===== bottone ===== */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:12px;
+    min-height:56px; padding:0 28px;
+    border-radius:8px;
+    background:var(--accent); color:var(--ink);
+    font-size:16px; font-weight:600; text-decoration:none;
+    transition:background-color 160ms var(--ease), transform 120ms var(--ease);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn svg{width:16px; height:16px; stroke:currentColor; stroke-width:1.75; fill:none; transition:transform 160ms var(--ease);}
+  .btn:hover{background:var(--accent-press);}
+  .btn:hover svg{transform:translateX(2px);}
+  .btn:active{transform:scale(0.98);}
+  .btn:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-offset:4px;}
+
+  /* ===== primo schermo ===== */
+  .hero{background:var(--ink); color:var(--d1); padding:0;}
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    height:80px; border-bottom:1px solid var(--dline);
+    font-size:14px; color:var(--d3);
+  }
+  .topbar strong{font-family:'Big Shoulders Display', sans-serif; font-weight:700; font-size:20px; letter-spacing:0.02em; text-transform:uppercase; color:var(--d1);}
+  .hero-grid{
+    display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 380px);
+    gap:96px; align-items:center;
+    padding:72px 0 96px;
+  }
+  .hero h1{font-size:clamp(44px, 4.8vw, 70px); line-height:0.94; text-wrap:balance;}
+  .hero h1 span{color:var(--d3);}
+  .hero-sub{font-size:19px; color:var(--d2); max-width:540px; margin-top:28px;}
+  .hero-sub strong{color:var(--d1); font-weight:500;}
+  .hero-cta{margin-top:40px;}
+  .hero-nota{margin-top:16px; font-size:14px; color:var(--d3);}
+
+  .ritratto{position:relative;}
+  .ritratto img{
+    width:100%; height:auto; aspect-ratio:3/4; object-fit:cover;
+    border-radius:4px;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,0.7);
+  }
+  .ritratto figcaption{
+    display:flex; flex-direction:column; gap:4px;
+    margin-top:16px; padding-top:16px; border-top:1px solid var(--dline);
+    font-size:14px; color:var(--d3);
+  }
+  .ritratto figcaption span:first-child{color:var(--d1); font-weight:500;}
+
+  /* entrata unica, solo sul primo schermo */
+  .hero-grid > *{animation:sale 700ms var(--ease) both;}
+  .hero-grid > *:nth-child(2){animation-delay:80ms;}
+  @keyframes sale{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+  /* ===== § 1 ti riconosci ===== */
+  .pain{margin-top:64px; border-top:1px solid var(--line); max-width:880px;}
+  .pain li{
+    list-style:none;
+    display:grid; grid-template-columns:48px 1fr; gap:16px;
+    padding:28px 0; border-bottom:1px solid var(--line);
+    font-size:21px; line-height:1.45; color:var(--t1);
+  }
+  .pain li span{font-size:14px; color:var(--t3); font-variant-numeric:tabular-nums; padding-top:6px;}
+  .ambiti{margin-top:48px; max-width:880px; font-size:16px; color:var(--t2);}
+  .ambiti b{font-weight:500; color:var(--t1);}
+
+  /* ===== § 2 la differenza ===== */
+  .dark{background:var(--ink); color:var(--d1);}
+  .dark h2{color:var(--d1);}
+  .foglio{
+    margin-top:64px;
+    background:var(--paper); color:var(--t1);
+    border-radius:4px;
+    padding:48px 56px;
+    box-shadow:0 40px 80px -48px rgba(0,0,0,0.8);
+  }
+  .foglio table{width:100%; border-collapse:collapse;}
+  .foglio th{
+    text-align:left; font-size:14px; font-weight:500; color:var(--t3);
+    padding:0 24px 16px 0; border-bottom:1px solid var(--t1);
+  }
+  .foglio th:last-child{color:var(--bordeaux);}
+  .foglio td{
+    width:50%; vertical-align:top;
+    padding:24px 24px 24px 0; border-bottom:1px solid var(--line);
+    font-size:18px; line-height:1.45;
+  }
+  .foglio tr:last-child td{border-bottom:none; padding-bottom:0;}
+  .foglio td:first-child{color:var(--t3);}
+  .foglio td:last-child{font-weight:500;}
+
+  /* ===== § 3 la consulenza ===== */
+  .offerta{background:var(--bordeaux); color:var(--d1);}
+  .offerta h2{color:var(--d1);}
+  .offerta .par{color:rgba(246,241,234,0.6);}
+  .offerta .lead{color:rgba(246,241,234,0.8);}
+  .offerta-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:80px; align-items:center;}
+  .card{
+    background:var(--paper); color:var(--t1);
+    border-radius:4px; padding:40px 40px 40px;
+    border-top:6px solid var(--ink);
+    box-shadow:0 40px 80px -40px rgba(40,6,12,0.6);
+  }
+  .card-testa{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--t1);}
+  .card-testa h3{font-size:28px;}
+  .card-testa span{font-size:14px; color:var(--t3);}
+  .prezzo{display:flex; align-items:baseline; gap:12px; padding:24px 0 28px;}
+  .prezzo strong{font-family:'Big Shoulders Display', sans-serif; font-weight:700; font-size:88px; line-height:0.85; font-variant-numeric:tabular-nums;}
+  .prezzo span{font-size:16px; color:var(--t2);}
+  .scheda{border-top:1px solid var(--line);}
+  .scheda div{display:grid; grid-template-columns:128px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .scheda dt{font-size:13px; color:var(--t3); padding-top:2px;}
+  .scheda dd{font-size:16px; line-height:1.45;}
+  .scheda .no dd{color:var(--t3);}
+  .card .nota{font-size:14px; color:var(--t2); margin:24px 0;}
+  .card .btn{width:100%;}
+
+  /* ===== § 4 il caso ===== */
+  .da-fare{max-width:760px; margin-top:48px; border:1px dashed rgba(24,17,17,0.35); border-radius:8px; padding:24px; font-size:15px; color:var(--t2);}
+
+  /* ===== elenchi a due colonne: perché con me e domande ===== */
+  .voci{margin-top:64px; border-top:1px solid var(--line);}
+  .voce{
+    display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:48px;
+    padding:32px 0; border-bottom:1px solid var(--line);
+  }
+  .voce h3{font-family:'Inter', system-ui, sans-serif; text-transform:none; font-weight:500; font-size:20px; line-height:1.35; letter-spacing:0;}
+  .voce p{font-size:17px; color:var(--t2);}
+  .pdt{font-size:19px; color:var(--t2); max-width:640px; margin-top:24px;}
+
+  /* ===== chiusura ===== */
+  .chiusura{background:var(--ink); color:var(--d1); text-align:center; padding:144px 0;}
+  .chiusura h2{max-width:880px; margin:0 auto 48px;}
+
+  /* ===== footer ===== */
+  footer{background:var(--ink); color:var(--d3); font-size:14px; padding:40px 0 48px; border-top:1px solid var(--dline);}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px 32px;}
+  .foot nav{display:flex; flex-wrap:wrap; gap:8px 24px;}
+  footer a{text-decoration:none; transition:color 160ms var(--ease);}
+  footer a:hover{color:var(--d1);}
+
+  /* invito all'azione sotto ogni blocco */
+  .azione{display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:56px;}
+  .azione-meta{font-size:14px; color:var(--t3);}
+  .dark .azione-meta{color:var(--d3);}
+
+  /* ===== telefono ===== */
+  @media (max-width:900px){
+    section{padding:88px 0;}
+    .wrap{padding:0 24px;}
+    .hero-grid{grid-template-columns:1fr; gap:56px; padding:56px 0 80px;}
+    .ritratto{max-width:420px;}
+    .offerta-grid{grid-template-columns:1fr; gap:48px;}
+    .voce{grid-template-columns:1fr; gap:12px; padding:28px 0;}
+    .foglio{padding:32px 24px;}
+    .foglio td{font-size:16px; padding:20px 16px 20px 0;}
+    .topbar span{display:none;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .hero h1{font-size:44px;}
+    .hero-sub{font-size:18px;}
+    .pain li{font-size:18px; grid-template-columns:32px 1fr; gap:8px; padding:24px 0;}
+    .card{padding:28px 24px;}
+    .prezzo strong{font-size:72px;}
+    .scheda div{grid-template-columns:1fr; gap:2px;}
+    .card-testa span{display:none;}
+    .btn{width:100%;}
+    .chiusura{padding:104px 0;}
+  }
+
+  /* bottone fisso su telefono: compare quando nessun altro bottone e' in vista */
+  .fisso{display:none;}
+  @media (max-width:900px){
+    .fisso{
+      display:block; position:fixed; left:0; right:0; bottom:0; z-index:10;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:var(--ink); border-top:1px solid var(--dline);
+      transform:translateY(100%); transition:transform 240ms var(--ease);
+    }
+    .fisso.su{transform:none;}
+    .fisso .btn{width:100%;}
+    footer{padding-bottom:112px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PRIMO SCHERMO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <strong>Ghigo Ammirati</strong>
+      <span>ABCONSULEX · Studio Legale Associato · Roma</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Ogni decisione della tua impresa ha un lato legale<br><span>Di solito lo scopri dopo</span></h1>
+        <p class="hero-sub">Quando il problema è già arrivato, si limita il danno. <strong>Io lavoro accanto a te mentre decidi, quando le cose si possono ancora impostare.</strong></p>
+        <div class="hero-cta">
+          <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <p class="hero-nota">Te ne vai sapendo cosa sistemare, e in che ordine · 300€</p>
+        </div>
+      </div>
+      <figure class="ritratto">
+        <img src="ghigo-ritratto.webp" srcset="ghigo-ritratto-640.webp 640w, ghigo-ritratto.webp 914w" sizes="(max-width:900px) 420px, 380px" width="914" height="1219" alt="Ghigo Ammirati nel suo studio">
+        <figcaption><span>Ghigo Ammirati</span><span>Avvocato d'impresa, socio di ABCONSULEX</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<!-- ===== § 1 TI RICONOSCI ===== -->
+<section id="situazioni">
+  <div class="wrap">
+    <p class="par">Ti riconosci</p>
+    <h2>L'avvocato lo chiami quando c'è già il problema</h2>
+    <p class="lead">Quasi tutti fanno così. In Italia dall'avvocato ci si va per risolvere un problema, quasi mai per prevenirlo.</p>
+    <ol class="pain">
+      <li><span>01</span>Prendi le decisioni da solo, e l'avvocato lo senti quando qualcosa è già andato storto.</li>
+      <li><span>02</span>Firmi accordi e contratti, e le clausole le hai lette più o meno.</li>
+      <li><span>03</span>Hai un avvocato che ti dice cosa non puoi fare, ma nessuno che ti aiuti a capire come arrivare dove vuoi.</li>
+      <li><span>04</span>Ogni volta che cambia la questione, cambia l'avvocato, e la tua storia la racconti da capo.</li>
+      <li><span>05</span>Sai che c'è qualcosa da sistemare, e lo rimandi finché non diventa un problema.</li>
+    </ol>
+    <p class="ambiti"><b>Dove ti affianco:</b> soci e società, contratti, immobili e patrimonio, passaggio generazionale ed eredità, le scelte di tutti i giorni dell'impresa.</p>
+    <div class="azione">
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== § 2 LA DIFFERENZA ===== -->
+<section class="dark" id="prima">
+  <div class="wrap">
+    <p class="par">La differenza</p>
+    <h2>Io servo prima</h2>
+    <p class="lead">Quasi tutti chiamano l'avvocato quando il problema c'è già. E il conto non è solo economico: è spiegare ai soci, alla famiglia, a chi lavora con te, perché nessuno se n'era accorto.</p>
+    <div class="foglio">
+      <table>
+        <thead><tr><th>L'avvocato a cose fatte</th><th>L'avvocato d'impresa</th></tr></thead>
+        <tbody>
+          <tr><td>Ti dice cosa non puoi fare</td><td>Capisce dove vuoi arrivare e ti aiuta ad arrivarci</td></tr>
+          <tr><td>Lavora su quello che resta</td><td>Si guardano le carte e si scrive in modo che non si rompa</td></tr>
+          <tr><td>Costa di più e ti riporta indietro meno</td><td>Quello che metti prima te lo risparmi dopo</td></tr>
+          <tr><td>Il capitale ti rimane sul gozzo</td><td>Un'operazione che regge nel tempo</td></tr>
+          <tr><td>La testa su quello che potrebbe saltare</td><td>La testa sul lavoro, e l'impresa va più veloce</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="azione">
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== § 3 LA CONSULENZA ===== -->
+<section class="offerta" id="consulenza">
+  <div class="wrap offerta-grid">
+    <div>
+      <p class="par">Come iniziare</p>
+      <h2>Scopri dove può rompersi, prima che si rompa</h2>
+      <p class="lead">Mi racconti la tua impresa e la questione che hai davanti. Vediamo dove può rompersi e ti do le cose da sistemare, in ordine.</p>
+    </div>
+    <div class="card">
+      <div class="card-testa"><h3>Consulenza legale</h3><span>Roma · online</span></div>
+      <div class="prezzo"><strong>300€</strong><span>solo io e te, sul tuo caso</span></div>
+      <dl class="scheda">
+        <div><dt>Cosa ti porti via</dt><dd>Le cose da sistemare, in ordine, per tutelarti da subito</dd></div>
+        <div><dt>Come</dt><dd>Una consulenza orale, mirata sul tuo caso specifico</dd></div>
+        <div><dt>Dove</dt><dd>In studio a Roma oppure online, come preferisci</dd></div>
+        <div class="no"><dt>Non comprende</dt><dd>L'analisi di documenti o atti</dd></div>
+      </dl>
+      <p class="nota">Scegli data e ora, descrivi in breve la tua questione e paghi per confermare. La leggo prima di sentirci.</p>
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== § 4 IL CASO ===== -->
+<!-- Nascosta finche' non c'e' il caso vero: togliere "hidden" quando il testo e' scritto -->
+<section id="caso" hidden>
+  <div class="wrap">
+    <p class="par">Un caso dallo studio</p>
+    <h2>Per fortuna è arrivato prima</h2>
+    <p class="da-fare">Da scrivere con Ghigo: un caso vero, anonimizzato, con nomi di fantasia. La situazione, cosa abbiamo fatto, cosa sarebbe successo se fosse arrivato dopo.</p>
+    <div class="azione">
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== § 5 PERCHÉ CON ME ===== -->
+<section id="perche" style="padding-top:0">
+  <div class="wrap">
+    <p class="par">Perché con me</p>
+    <h2>Chiaro, concreto e senza inutili filtri</h2>
+    <p class="pdt">Sto al fianco di imprenditori risoluti per trasformare le loro opportunità in operazioni di business destinate a durare nel tempo. Prima di affidarmi un incarico, sappi che lavoro così.</p>
+    <div class="voci">
+      <div class="voce"><h3>Niente modelli prestampati</h3><p>Non riceverai una risposta standard. Prima capisco il tuo problema e i tuoi obiettivi, poi costruisco una strategia sul tuo caso.</p></div>
+      <div class="voce"><h3>Il tuo referente</h3><p>Non dovrai ripetere la tua storia a persone diverse. Dall'inizio alla fine parlerai sempre con me.</p></div>
+      <div class="voce"><h3>Contatto diretto</h3><p>Quando hai bisogno di un chiarimento o di un aggiornamento, sai con chi parlare. Senza passaggi intermedi.</p></div>
+      <div class="voce"><h3>Oltre la norma</h3><p>Le scelte legali incidono anche sui costi, sui tempi e sul tuo lavoro. Per questo non mi limito a dirti cosa puoi o non puoi fare; capisco dove vuoi arrivare e ti aiuto a individuare la soluzione più adatta alla tua impresa.</p></div>
+      <div class="voce"><h3>Parlare chiaro</h3><p>Puoi chiedermi qualsiasi cosa senza sentirti fuori posto. Il diritto è dialogo: un dubbio chiarito in tempo permette di prendere decisioni migliori.</p></div>
+    </div>
+    <div class="azione">
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== § 6 DOMANDE ===== -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="par">Domande frequenti</p>
+    <h2>Quello che vuoi sapere prima</h2>
+    <div class="voci">
+      <div class="voce"><h3>Come funziona la consulenza?</h3><p>Scegli data e ora su Calendly e decidi se vederci in studio, a Roma in Lungotevere dei Mellini 45, oppure online su Teams. Al momento della prenotazione mi descrivi in breve la questione, così la leggo prima. Poi ragioniamo insieme sul tuo caso e ti do le cose da sistemare, in ordine.</p></div>
+      <div class="voce"><h3>Posso mandarti contratti o documenti da guardare?</h3><p>No, e non serve trascriverli nella prenotazione. La consulenza è orale: ragioniamo sul tuo caso a voce. Se poi serve analizzare atti o contratti, è un lavoro a parte e ne parliamo durante la consulenza.</p></div>
+      <div class="voce"><h3>Emetti fattura?</h3><p>Sì. Ogni consulenza è regolarmente fatturata. Per questo, quando prenoti, ti chiedo i dati per la fattura.</p></div>
+    </div>
+    <div class="azione">
+      <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHIUSURA ===== -->
+<section class="chiusura">
+  <div class="wrap">
+    <h2>Meglio un'informazione oggi che un accertamento domani</h2>
+    <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Ghigo Ammirati · ABCONSULEX Studio Legale Associato · <a href="https://abconsulex.it" target="_blank" rel="noopener">abconsulex.it</a> · <a href="mailto:info@abconsulex.it">info@abconsulex.it</a></span>
+    <nav aria-label="Note legali">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/cookie">Cookie Policy</a>
+      <a href="/note-legali">Note Legali</a>
+      <a href="/condizioni">Condizioni Generali</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="fisso" id="fisso">
+  <a href="https://calendly.com/abconsulex-info/30min" target="_blank" rel="noopener" class="btn" tabindex="-1">Prenota la consulenza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div>
+
+<script>
+  (function(){
+    var barra = document.getElementById('fisso');
+    var visibili = new Set();
+    var oss = new IntersectionObserver(function(voci){
+      voci.forEach(function(v){ v.isIntersecting ? visibili.add(v.target) : visibili.delete(v.target); });
+      barra.classList.toggle('su', visibili.size === 0);
+    });
+    document.querySelectorAll('.btn').forEach(function(b){ if(!barra.contains(b)) oss.observe(b); });
+  })();
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note Legali e Disclaimer — Ghigo Ammirati</title>
+<meta name="robots" content="noindex">
+<link href="/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux:#7A1B2C;
+    --ink:#181111;
+    --ink-soft:#2A1E1D;
+    --cream:#F6F1EA;
+    --accent:#FF5A36;
+    --accent-dark:#D63F1F;
+    --line: rgba(24,17,17,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--bordeaux);}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  header{background:var(--ink); color:var(--cream); padding:40px 0 32px;}
+  header .back{display:inline-block; font-size:0.85rem; color:rgba(246,241,234,0.65); text-decoration:none; margin-bottom:18px;}
+  header .back:hover{color:var(--accent);}
+  h1{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:clamp(1.8rem, 5vw, 2.6rem);
+    line-height:1.05;
+  }
+  header .updated{margin-top:10px; font-size:0.85rem; color:rgba(246,241,234,0.55);}
+  main{padding:48px 0 80px;}
+  h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:1.3rem;
+    color:var(--bordeaux);
+    margin:36px 0 12px;
+  }
+  h2:first-child{margin-top:0;}
+  p{margin:0 0 14px; font-size:0.98rem; color:var(--ink-soft);}
+  ul{margin:0 0 14px; padding-left:22px;}
+  li{margin-bottom:8px; font-size:0.98rem; color:var(--ink-soft);}
+  table{width:100%; border-collapse:collapse; margin:0 0 14px; font-size:0.92rem;}
+  th, td{text-align:left; padding:8px 10px; border:1px solid var(--line);}
+  th{background:#fff; font-weight:700;}
+  footer{background:var(--ink); color:rgba(246,241,234,0.45); padding:28px 0; font-size:0.82rem;}
+  footer a{color:rgba(246,241,234,0.45);}
+  footer a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="/">← Torna alla pagina</a>
+    <h1>Note Legali e Disclaimer</h1>
+    
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>1. Natura dei contenuti</h2>
+    <p>I contenuti pubblicati su questo sito e sui profili social collegati hanno finalità esclusivamente informativa e divulgativa. Non costituiscono parere legale né possono essere assunti a fondamento di decisioni relative a casi concreti, che dipendono sempre dalle circostanze specifiche e dalla documentazione disponibile.</p>
+    <h2>2. Assenza di rapporto professionale</h2>
+    <p>L’invio del modulo di candidatura, la prenotazione di un appuntamento e ogni comunicazione preliminare non instaurano alcun rapporto professionale tra l’utente e lo Studio.</p>
+    <p>Il rapporto professionale sorge unicamente a seguito del conferimento dell’incarico e della sua accettazione da parte del professionista, previa verifica dell’insussistenza di conflitti di interesse. Lo Studio si riserva di non dare seguito alle candidature ricevute, senza obbligo di motivazione.</p>
+    <h2>3. Termini di prescrizione e decadenza</h2>
+    <p>L’invio di una candidatura o la prenotazione di un appuntamento non producono alcun effetto interruttivo o sospensivo su termini di prescrizione, decadenza o impugnazione. È onere dell’utente vigilare autonomamente sulla scadenza dei termini che lo riguardano.</p>
+    <h2>4. Comunicazioni preliminari</h2>
+    <p>Si raccomanda di non trasmettere, prima del conferimento dell’incarico, documentazione riservata o informazioni non necessarie alla valutazione preliminare del caso. Le comunicazioni inviate tramite le piattaforme collegate transitano su sistemi di terzi e, sino al conferimento dell’incarico, non sono assistite dalle tutele proprie del segreto professionale.</p>
+    <h2>5. Oggetto e limiti della consulenza a pagamento</h2>
+    <p>La consulenza legale prenotata tramite il sito consiste in un colloquio della durata di un'ora, reso in forma orale – presso lo studio di Roma ovvero in videoconferenza, secondo la scelta operata dal cliente in fase di prenotazione – e circoscritto alla questione rappresentata dall'utente.</p>
+    <h2>6. Informazioni sull’attività professionale</h2>
+    <p>Le informazioni contenute nel sito sono rese nel rispetto degli obblighi di verità, correttezza e trasparenza di cui agli articoli 17 e 35 del Codice deontologico forense. Gli avvocati soci dello Studio sono iscritti all'Ordine degli Avvocati di Roma.</p>
+    <h2>7. Proprietà intellettuale</h2>
+    <p>Tutti i contenuti del sito sono di titolarità dello Studio e ne è vietata la riproduzione, anche parziale, senza autorizzazione scritta.</p>
+    <h2>8. Legge applicabile</h2>
+    <p>Il sito e i rapporti che ne derivano sono regolati dalla legge italiana.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Ghigo Ammirati — ABCONSULEX</span> ·
+    <a href="/privacy">Privacy Policy</a> · <a href="/cookie">Cookie Policy</a> · <a href="/note-legali">Note Legali</a> · <a href="/condizioni">Condizioni Generali</a>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

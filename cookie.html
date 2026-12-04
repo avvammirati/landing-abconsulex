@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Policy — Ghigo Ammirati</title>
+<meta name="robots" content="noindex">
+<link href="/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux:#7A1B2C;
+    --ink:#181111;
+    --ink-soft:#2A1E1D;
+    --cream:#F6F1EA;
+    --accent:#FF5A36;
+    --accent-dark:#D63F1F;
+    --line: rgba(24,17,17,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--bordeaux);}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  header{background:var(--ink); color:var(--cream); padding:40px 0 32px;}
+  header .back{display:inline-block; font-size:0.85rem; color:rgba(246,241,234,0.65); text-decoration:none; margin-bottom:18px;}
+  header .back:hover{color:var(--accent);}
+  h1{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:clamp(1.8rem, 5vw, 2.6rem);
+    line-height:1.05;
+  }
+  header .updated{margin-top:10px; font-size:0.85rem; color:rgba(246,241,234,0.55);}
+  main{padding:48px 0 80px;}
+  h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-size:1.3rem;
+    color:var(--bordeaux);
+    margin:36px 0 12px;
+  }
+  h2:first-child{margin-top:0;}
+  p{margin:0 0 14px; font-size:0.98rem; color:var(--ink-soft);}
+  ul{margin:0 0 14px; padding-left:22px;}
+  li{margin-bottom:8px; font-size:0.98rem; color:var(--ink-soft);}
+  table{width:100%; border-collapse:collapse; margin:0 0 14px; font-size:0.92rem;}
+  th, td{text-align:left; padding:8px 10px; border:1px solid var(--line);}
+  th{background:#fff; font-weight:700;}
+  footer{background:var(--ink); color:rgba(246,241,234,0.45); padding:28px 0; font-size:0.82rem;}
+  footer a{color:rgba(246,241,234,0.45);}
+  footer a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="/">← Torna alla pagina</a>
+    <h1>Cookie Policy</h1>
+    <p class="updated">Ultimo aggiornamento: 29 agosto 2026</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>1. Che cosa sono i cookie</h2>
+    <p>I cookie sono stringhe di testo che il sito visitato invia al dispositivo dell'utente, dove vengono memorizzate per essere ritrasmesse al medesimo sito in occasione delle visite successive. Analoga funzione è svolta da altri strumenti di tracciamento, quali i pixel e gli identificativi persistenti. La disciplina applicabile è dettata dall'articolo 122 del D. Lgs. n. 196/2003 e dalle Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021.</p>
+
+    <h2>2. Cookie tecnici</h2>
+    <p>Sono impiegati per consentire la corretta navigazione, la sicurezza e l'erogazione del servizio espressamente richiesto dall'utente. Per tali strumenti non è richiesto il consenso. Il sito consulenza.abconsulex.it non installa, allo stato, alcun cookie tecnico proprio.</p>
+
+    <h2>3. Cookie analitici</h2>
+    <p>Ove impiegati strumenti di misurazione statistica di terze parti, gli stessi sono attivati previo consenso, salvo che siano configurati in modo da ridurre la capacità identificativa dei dati — in particolare mediante mascheramento dell'indirizzo IP e assenza di incroci con altri trattamenti — nel qual caso sono assimilati ai cookie tecnici secondo le citate Linee guida. Il sito non utilizza, allo stato, alcuno strumento di misurazione statistica o analitica.</p>
+
+    <h2>4. Cookie di profilazione e strumenti di tracciamento pubblicitario</h2>
+    <p>Tali strumenti (quali, a titolo esemplificativo, Meta Pixel o TikTok Pixel) consentono di misurare l'efficacia delle campagne pubblicitarie e di indirizzare messaggi coerenti con gli interessi manifestati dall'utente, e sono attivati esclusivamente previo consenso libero, specifico e informato. Il sito non utilizza, allo stato, cookie di profilazione né strumenti di tracciamento pubblicitario. Non essendo presente alcun cookie che richieda il consenso dell'utente, la pagina non integra un banner di raccolta del consenso.</p>
+
+    <h2>5. Cookie di terze parti sulle piattaforme collegate</h2>
+    <p>Le piattaforme Tally e Calendly, cui l'utente accede selezionando i pulsanti presenti in pagina, possono installare propri cookie, disciplinati dalle rispettive cookie policy, alle quali si rinvia. Tali piattaforme non sono incorporate nella pagina consulenza.abconsulex.it: l'utente vi accede tramite un collegamento che apre una nuova scheda del browser.</p>
+
+    <h2>6. Gestione delle preferenze dal browser</h2>
+    <p>L'utente può in ogni momento modificare le impostazioni del proprio browser per bloccare o cancellare i cookie. Si avverte che la disabilitazione dei cookie tecnici può compromettere il corretto funzionamento del sito.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Ghigo Ammirati — ABCONSULEX</span> ·
+    <a href="/privacy">Privacy Policy</a> · <a href="/cookie">Cookie Policy</a> · <a href="/note-legali">Note Legali</a> · <a href="/condizioni">Condizioni Generali</a>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

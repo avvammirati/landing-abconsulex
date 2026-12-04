@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/CLAUDE", "destination": "/", "permanent": false },
+    { "source": "/CLAUDE.md", "destination": "/", "permanent": false },
+    { "source": "/README", "destination": "/", "permanent": false },
+    { "source": "/README.md", "destination": "/", "permanent": false }
+  ]
+}
